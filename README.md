@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tatawwa Egypt 💚🇪🇬
 
-## Getting Started
+## ❓ Problem 
 
-First, run the development server:
+People online get confused because they don't know how to start volunteering or how to find verified pages who share events so they either forget about volunteering 😢 or they get scamed ⚠ but only minority who knows how to find events..
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🌟 Solution
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Tatawwa Egypt 🇪🇬**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This website solves the problem by giving organizers a space to share thier events for free so people can volunteer 😊
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 🤔 How it works?
 
-## Learn More
+#### 👥 People
 
-To learn more about Next.js, take a look at the following resources:
+- Open the website 👆
+- Filter events you want to join 🚪
+- Go the event you want 🚶‍♀️
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+That's it. Free. Simple. 😊
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+*no pressure to go 💜 + all organizers are verified 🛡*
 
-## Deploy on Vercel
+#### 🧑 Organizer 
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Create an account using Email/Password or sign with Google 🆓
+- Share your name, contact numbers, address (if organization) & social links so we verify it 🛡 
+- Share your events online for the public - Done! ✅
+- Share your achievements with us so we celebrate with you and be happy 🎉
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No hidden payments. You can choose to share your WhatsApp so people can send you messages.
+
+## 🛠 Stack
+
+- **Framework:** [Next.js](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
+- **Styling & UI:** [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
+- **Database & Auth:** [Supabase](https://supabase.com/)
+- **Testing:** [Vitest](https://vitest.dev/) + React Testing Library
+- **Package Manager:** [pnpm](https://pnpm.io/)
+- **Deployment:** [Cloudflare](https://www.cloudflare.com/)
+
+## 💚 Contributing
+
+**This project is not open for collaboration at the moment because I'm developing it for a competition.**
+
+In the meantime, you are free to open issues or suggest new features 😊
+
+## 📜 LICENSE
+
+This project is under [MIT License](LICENSE)
