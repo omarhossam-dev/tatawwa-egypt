@@ -35,7 +35,8 @@ No hidden payments. You can choose to share your WhatsApp so people can send you
 
 - **Framework:** [Next.js](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
 - **Styling:** [Tailwind CSS 3](https://tailwindcss.com/) *not v4 so it renders on most browsers in Egypt*
-- **Database & ORM:** [Turso](https://turso.tech/) + [Drizzle ORM](https://orm.drizzle.team/)
+- **Database & Auth:** [Turso](https://turso.tech/) + [Better Auth](https://better-auth.com/)
+- **ORM:** [Drizzle ORM](https://orm.drizzle.team/)
 - **Image Uploads:** [ImageKit](https://imagekit.io/)
 - **Testing:** [Vitest](https://vitest.dev/) + React Testing Library
 - **Package Manager:** [pnpm](https://pnpm.io/)
@@ -43,7 +44,12 @@ No hidden payments. You can choose to share your WhatsApp so people can send you
 
 ## 💻 Run locally
 
-make sure you have `pnpm`, create a new account on [Turso](https://turso.tech/) for DB and create `.env` with variables similiar to the ones in `.env.example` file.
+1. make sure you have **pnpm** using: `npm i -g pnpm` or `corepack enable`
+2. create a new account on [Turso](https://turso.tech/) for DB
+3. create `.env` with variables corresponded to the ones in `.env.example` file.
+4. generate random 32-char string for `BETTER_AUTH_SECRET` using `openssl rand -base64 32`
+
+**Commands:**
 
 ```bash
 git clone https://github.com/omarhossam-dev/tatawwa-egypt.git
@@ -53,6 +59,7 @@ pnpm install
 - **Start development:** `pnpm dev`
 - **Build:** `pnpm build`
 - **Test:** `pnpm test`
+- **Push new changes in `app/db/schema.ts` to Turso:** `pnpm drizzle-kit push`
 
 ## 💚 Contributing
 
