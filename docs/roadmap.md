@@ -18,3 +18,24 @@
 - `/events/$id` event page
 - `/organizers` organizer profiles
 - `/organizers/$id` organizer profile id
+- `/login` 
+  - email
+  - password
+- `/signup`:
+  - name
+  - email
+  - password
+  - social links
+  - age
+- `/settings`:
+  - website theme
+  - log out
+  - request delete account
+  - request change email
+  - change password
+
+### admin
+
+- `/admin` login page for admin
+- `/admin/requests/${id}`
+- `/admin/organizers` table shows all organizers with all thier data

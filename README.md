@@ -34,12 +34,12 @@ No hidden payments. You can choose to share your WhatsApp so people can send you
 ## 🛠 Stack
 
 - **Framework:** [Next.js](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
-- **Styling & UI:** [Tailwind CSS 3](https://tailwindcss.com/) *not v4 so it renders on most browsers in Egypt*
-- **Database:** [Turso](https://turso.tech/)
-- **ORM:** [Drizzle ORM](https://orm.drizzle.team/)
+- **Styling:** [Tailwind CSS 3](https://tailwindcss.com/) *not v4 so it renders on most browsers in Egypt*
+- **Database & ORM:** [Turso](https://turso.tech/) + [Drizzle ORM](https://orm.drizzle.team/)
+- **Image Uploads:** [ImageKit](https://imagekit.io/)
 - **Testing:** [Vitest](https://vitest.dev/) + React Testing Library
 - **Package Manager:** [pnpm](https://pnpm.io/)
-- **Deployment:** [Cloudflare](https://www.cloudflare.com/)
+- **Deployment:** [Vercel](https://www.vercel.com/)
 
 ## 💻 Run locally
 
