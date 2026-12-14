@@ -43,7 +43,7 @@ No hidden payments. You can choose to share your WhatsApp so people can send you
 
 ## 💻 Run locally
 
-make sure you have `pnpm`, create a new account on [Turso](https://turso.tech/) for DB and create `.env.local` with variables similiar to the ones in `.env.example` file.
+make sure you have `pnpm`, create a new account on [Turso](https://turso.tech/) for DB and create `.env` with variables similiar to the ones in `.env.example` file.
 
 ```bash
 git clone https://github.com/omarhossam-dev/tatawwa-egypt.git
