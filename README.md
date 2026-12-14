@@ -61,6 +61,16 @@ pnpm install
 - **Test:** `pnpm test`
 - **Push new changes in `app/db/schema.ts` to Turso:** `pnpm drizzle-kit push`
 
+### Making Yourself Admin (Local Dev)
+
+1. Run `pnpm dev` and sign up for an account via `/signup`.
+2. Open Drizzle Studio:
+   ```bash
+   pnpm drizzle-kit studio
+   ```
+3. In the `user` table, set `role` to `admin` and `is_activated` to `true` (`1`) for your account.
+4. Visit `/admin` to access admin routes and review activation requests.
+
 ## 💚 Contributing
 
 **This project is not open for collaboration at the moment because I'm developing it for a competition.**
