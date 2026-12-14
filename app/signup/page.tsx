@@ -1,0 +1,115 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/app/lib/auth-client";
+
+export default function SignupPage() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    const fd = new FormData(e.currentTarget);
+    const email = String(fd.get("email"));
+
+    const { error: signUpError } = await authClient.signUp.email({
+      name: String(fd.get("name")),
+      email,
+      password: String(fd.get("password")),
+      age: Number(fd.get("age")),
+      fbLink: String(fd.get("fbLink") || ""),
+      instaLink: String(fd.get("instaLink") || ""),
+      tiktokLink: String(fd.get("tiktokLink") || ""),
+      ytLink: String(fd.get("ytLink") || ""),
+      website: String(fd.get("website") || ""),
+      whatsappNumber: String(fd.get("whatsappNumber") || ""),
+      telegramNumber: String(fd.get("telegramNumber") || ""),
+    });
+
+    if (signUpError) {
+      setError(signUpError.message || "حدث خطأ أثناء إنشاء الحساب");
+      setLoading(false);
+      return;
+    }
+
+    await authClient.emailOtp.sendVerificationOtp({
+      email,
+      type: "email-verification",
+    });
+
+    router.push(`/email-verify?email=${encodeURIComponent(email)}`);
+  }
+
+  const inputClass =
+    "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+
+  return (
+    <main className="mx-auto max-w-xl px-4 py-12">
+      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+        <h1 className="mb-1 text-2xl font-bold text-zinc-900 dark:text-white">
+          إنشاء حساب منظم تطوع
+        </h1>
+        <p className="mb-6 text-sm text-zinc-500 dark:text-zinc-400">
+          سجّل بياناتك لإنشاء ومشاركة مبادرات التطوع في مصر
+        </p>
+
+        {error && (
+          <div className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-400">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="sm:col-span-2">
+              <label className="mb-1 block text-sm font-medium">الاسم الكامل *</label>
+              <input name="name" required className={inputClass} />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-medium">السن *</label>
+              <input name="age" type="number" min={16} max={99} required className={inputClass} />
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-medium">البريد الإلكتروني *</label>
+            <input name="email" type="email" required className={inputClass} />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-medium">كلمة المرور *</label>
+            <input name="password" type="password" minLength={8} required className={inputClass} />
+          </div>
+
+          <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
+            <p className="mb-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+              روابط التواصل (موصي به لتأكيد الحساب)
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <input name="whatsappNumber" placeholder="رقم واتساب" className={inputClass} />
+              <input name="telegramNumber" placeholder="رقم أو يوزر تيليجرام" className={inputClass} />
+              <input name="fbLink" placeholder="رابط فيسبوك" className={inputClass} />
+              <input name="instaLink" placeholder="رابط إنستجرام" className={inputClass} />
+              <input name="tiktokLink" placeholder="رابط تيك توك" className={inputClass} />
+              <input name="ytLink" placeholder="رابط يوتيوب" className={inputClass} />
+              <input name="website" placeholder="الموقع الإلكتروني" className={`${inputClass} sm:col-span-2`} />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+          >
+            {loading ? "جاري الإرسال..." : "طلب انشاء حساب"}
+          </button>
+        </form>
+      </div>
+    </main>
+  );
+}
