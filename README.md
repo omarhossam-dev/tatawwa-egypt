@@ -34,11 +34,25 @@ No hidden payments. You can choose to share your WhatsApp so people can send you
 ## 🛠 Stack
 
 - **Framework:** [Next.js](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
-- **Styling & UI:** [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
-- **Database & Auth:** [Supabase](https://supabase.com/)
+- **Styling & UI:** [Tailwind CSS 3](https://tailwindcss.com/) *not v4 so it renders on most browsers in Egypt*
+- **Database:** [Turso](https://turso.tech/)
+- **ORM:** [Drizzle ORM](https://orm.drizzle.team/)
 - **Testing:** [Vitest](https://vitest.dev/) + React Testing Library
 - **Package Manager:** [pnpm](https://pnpm.io/)
 - **Deployment:** [Cloudflare](https://www.cloudflare.com/)
+
+## 💻 Run locally
+
+make sure you have `pnpm`, create a new account on [Turso](https://turso.tech/) for DB and create `.env.local` with variables similiar to the ones in `.env.example` file.
+
+```bash
+git clone https://github.com/omarhossam-dev/tatawwa-egypt.git
+cd tatawwa-egypt
+pnpm install
+```
+- **Start development:** `pnpm dev`
+- **Build:** `pnpm build`
+- **Test:** `pnpm test`
 
 ## 💚 Contributing
 
