@@ -92,7 +92,6 @@ pnpm install
 - **Push new changes in `app/db/schema.ts` to Turso:** `pnpm drizzle-kit push`
 
 ### Making Yourself Admin (Local Dev)
-<<<<<<< HEAD
 
 1. Run `pnpm dev` and sign up for an account via `/signup`.
 2. Open Drizzle Studio:
@@ -104,7 +103,6 @@ pnpm install
 
 ## 💚 Contributing
 =======
->>>>>>> 543bfbac6e3524cf234534184688b1451f7be9ae
 
 1. Run `pnpm dev` and sign up for an account via `/signup`.
 2. Open Drizzle Studio:
