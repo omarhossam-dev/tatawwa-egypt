@@ -3,8 +3,9 @@ import { desc, eq } from "drizzle-orm";
 import { db } from "@/app/db";
 import { activationRequests, user } from "@/app/db/schema";
 import { requireAdmin } from "@/app/lib/session";
+import { Suspense } from "react";
 
-export default async function AdminOrganizersPage() {
+async function SessionBadge() {
   await requireAdmin();
 
   const rows = await db
@@ -76,4 +77,12 @@ export default async function AdminOrganizersPage() {
       </div>
     </main>
   );
+}
+
+export default function AdminOrganizersPage() {
+  return (
+    <Suspense fallback={<div className="h-5 w-24 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />}>
+      <SessionBadge />
+    </Suspense>
+  )
 }

@@ -3,12 +3,14 @@ import { notFound, redirect } from "next/navigation";
 import { db } from "@/app/db";
 import { activationRequests, user } from "@/app/db/schema";
 import { requireAdmin } from "@/app/lib/session";
+import { Suspense } from "react";
 
-export default async function AdminRequestDetailPage({
+async function SessionBadge({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+
   await requireAdmin();
   const { id } = await params;
 
@@ -93,4 +95,16 @@ export default async function AdminRequestDetailPage({
       </div>
     </main>
   );
+}
+
+export default function AdminRequestDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+})  {
+  return (
+    <Suspense fallback={<div className="h-5 w-24 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />}>
+      <SessionBadge params={params} />
+    </Suspense>
+  )
 }

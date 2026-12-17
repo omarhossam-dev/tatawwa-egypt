@@ -1,7 +1,22 @@
-import { redirect } from "next/navigation";
 import { requireAdmin } from "@/app/lib/session";
+import Link from "next/link";
+import { Suspense } from "react";
 
-export default async function AdminRootPage() {
+async function SessionBadge() {
   await requireAdmin();
-  redirect("/admin/requests");
+
+  return (
+    <>
+      <h1>صفحة المسؤل</h1>
+      <Link href="/admin/requests">الطلبات</Link>
+    </>
+  )
+}
+
+export default function AdminRootPage() {
+  return (
+    <Suspense fallback={<div className="h-5 w-24 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />}>
+      <SessionBadge />
+    </Suspense>
+  )
 }
