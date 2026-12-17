@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/app/lib/auth-client";
+import Link from "next/link";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -88,7 +89,7 @@ export default function SignupPage() {
 
           <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
             <p className="mb-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-              روابط التواصل (موصي به لتأكيد الحساب)
+              روابط التواصل لتأكيد حسابك
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <input name="whatsappNumber" placeholder="رقم واتساب" className={inputClass} />
@@ -101,6 +102,8 @@ export default function SignupPage() {
             </div>
           </div>
 
+          <small>سيتم مراجعة روابط التواصل بواسطة الفريق.</small>
+
           <button
             type="submit"
             disabled={loading}
@@ -108,6 +111,8 @@ export default function SignupPage() {
           >
             {loading ? "جاري الإرسال..." : "طلب انشاء حساب"}
           </button>
+
+          <Link href="/signup" className="text-center block my-1 underline">ليس لديك حساب؟ حساب جديد</Link>
         </form>
       </div>
     </main>

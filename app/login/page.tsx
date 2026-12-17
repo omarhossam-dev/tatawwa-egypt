@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/app/lib/auth-client";
+import Link from "next/link";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -69,6 +70,7 @@ export default function LoginPage() {
           >
             {loading ? "جاري الدخول..." : "دخول"}
           </button>
+          <Link href="/signup" className="text-center block my-1 underline">لديك حساب بالفعل؟</Link>
         </form>
       </div>
     </main>
