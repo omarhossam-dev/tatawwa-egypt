@@ -55,12 +55,6 @@ Many people in Egypt want to volunteer and give back to their communities, yet t
 
 ---
 
-## 🤝 Contributing
-
-Contributions are currently **locked** while **Tatawwa Egypt** is competing in **CKP 2027**. Once the competition concludes, issues and pull requests will open up for community improvements!
-
-> **🚧 Contributions Status:** External pull requests and code contributions are **closed** until judging and official results for CKP 2027 are announced, in accordance with competition originality rules. Feel free to explore the repository and follow the progress!
-
 ## 🛠 Stack
 
 - **Framework:** [Next.js](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
@@ -71,6 +65,8 @@ Contributions are currently **locked** while **Tatawwa Egypt** is competing in *
 - **Testing:** [Vitest](https://vitest.dev/) + React Testing Library
 - **Package Manager:** [pnpm](https://pnpm.io/)
 - **Deployment:** [Vercel](https://www.vercel.com/)
+
+---
 
 ## 💻 Run locally
 
@@ -101,16 +97,15 @@ pnpm install
 3. In the `user` table, set `role` to `admin` and `is_activated` to `true` (`1`) for your account.
 4. Visit `/admin` to access admin routes and review activation requests.
 
-## 💚 Contributing
-=======
+---
 
-1. Run `pnpm dev` and sign up for an account via `/signup`.
-2. Open Drizzle Studio:
-   ```bash
-   pnpm drizzle-kit studio
-   ```
-3. In the `user` table, set `role` to `admin` and `is_activated` to `true` (`1`) for your account.
-4. Visit `/admin` to access admin routes and review activation requests.
+## 🤝 Contributing
+
+Contributions are currently **locked** while **Tatawwa Egypt** is competing in **CKP 2027**. Once the competition concludes, issues and pull requests will open up for community improvements!
+
+> **🚧 Contributions Status:** External pull requests and code contributions are **closed** until judging and official results for CKP 2027 are announced, in accordance with competition originality rules. Feel free to explore the repository and follow the progress!
+
+---
 
 ## 📜 LICENSE
 
