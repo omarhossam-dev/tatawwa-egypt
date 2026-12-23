@@ -79,12 +79,17 @@ export default function SignupPage() {
 
           <div>
             <label className="mb-1 block text-sm font-medium">البريد الإلكتروني *</label>
-            <input name="email" type="email" required className={inputClass} />
+            <input name="email" type="email" required className={inputClass} dir="ltr" />
           </div>
 
           <div>
             <label className="mb-1 block text-sm font-medium">كلمة المرور *</label>
-            <input name="password" type="password" minLength={8} required className={inputClass} />
+            <input name="password" type="password" minLength={8} required className={inputClass} dir="ltr" />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-medium">صورة الملف الشخصي*</label>
+            <input type="file" name="profileImg" required aria-required="true" />
           </div>
 
           <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
@@ -92,13 +97,13 @@ export default function SignupPage() {
               روابط التواصل لتأكيد حسابك
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
-              <input name="whatsappNumber" placeholder="رقم واتساب" className={inputClass} />
-              <input name="telegramNumber" placeholder="رقم أو يوزر تيليجرام" className={inputClass} />
-              <input name="fbLink" placeholder="رابط فيسبوك" className={inputClass} />
-              <input name="instaLink" placeholder="رابط إنستجرام" className={inputClass} />
-              <input name="tiktokLink" placeholder="رابط تيك توك" className={inputClass} />
-              <input name="ytLink" placeholder="رابط يوتيوب" className={inputClass} />
-              <input name="website" placeholder="الموقع الإلكتروني" className={`${inputClass} sm:col-span-2`} />
+              <input name="fbLink" placeholder="رابط فيسبوك" className={inputClass} dir="ltr" />
+              <input name="instaLink" placeholder="رابط إنستجرام" className={inputClass} dir="ltr" />
+              <input name="tiktokLink" placeholder="رابط تيك توك" className={inputClass} dir="ltr" />
+              <input name="ytLink" placeholder="رابط يوتيوب" className={inputClass} dir="ltr" />
+              <input name="whatsappNumber" placeholder="رقم واتساب" className={inputClass} dir="ltr" />
+              <input name="telegramNumber" placeholder="رقم أو يوزر تيليجرام" className={inputClass} dir="ltr" />
+              <input name="website" placeholder="الموقع الإلكتروني" className={`${inputClass} sm:col-span-2`} dir="ltr" />
             </div>
           </div>
 
@@ -112,7 +117,7 @@ export default function SignupPage() {
             {loading ? "جاري الإرسال..." : "طلب انشاء حساب"}
           </button>
 
-          <Link href="/signup" className="text-center block my-1 underline">ليس لديك حساب؟ حساب جديد</Link>
+          <Link href="/signup" className="text-center block my-1 underline">لديك حساب بالفعل؟</Link>
         </form>
       </div>
     </main>

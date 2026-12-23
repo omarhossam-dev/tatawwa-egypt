@@ -52,6 +52,7 @@ export default function LoginPage() {
               type="email"
               required
               className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
+              dir="ltr"
             />
           </div>
           <div>
@@ -61,6 +62,7 @@ export default function LoginPage() {
               type="password"
               required
               className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
+              dir="ltr"
             />
           </div>
           <button
@@ -70,7 +72,7 @@ export default function LoginPage() {
           >
             {loading ? "جاري الدخول..." : "دخول"}
           </button>
-          <Link href="/signup" className="text-center block my-1 underline">لديك حساب بالفعل؟</Link>
+          <Link href="/signup" className="text-center block my-1 underline">ليس حساب بعد؟ انشئ الأن</Link>
         </form>
       </div>
     </main>
