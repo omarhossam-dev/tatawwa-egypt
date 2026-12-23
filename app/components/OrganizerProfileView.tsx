@@ -156,7 +156,7 @@ export async function OrganizerProfileView({
 
             {/* Name + meta */}
             <div className="flex-1 text-center sm:pb-1 sm:text-start">
-              <h1 className="text-xl font-extrabold text-zinc-900 sm:text-2xl dark:text-white">
+              <h1 className="text-xl font-extrabold text-zinc-900 sm:text-2xl sm:pt-4 dark:text-white">
                 {profileUser.name || "منظم فعاليات"}
               </h1>
               <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
@@ -189,7 +189,7 @@ export async function OrganizerProfileView({
           <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:justify-start">
             <ShareProfileButton profileId={profileUser.id} />
 
-            {profileUser.isActivated && isOwnProfile && (
+            {profileUser.isActivated && (
               <Link
                 href="/events/new"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
@@ -198,12 +198,14 @@ export async function OrganizerProfileView({
                 فعالية جديدة
               </Link>
             )}
-            <Link
-              href="/settings"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 px-4 py-2.5 text-sm font-bold text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            >
-              الإعدادات
-            </Link>
+            {isOwnProfile && (
+              <Link
+                href="/settings"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 px-4 py-2.5 text-sm font-bold text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              >
+                الإعدادات
+              </Link>
+            )}
           </div>
 
         </div>
