@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/app/lib/auth-client";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 
 export default function LoginPage() {
   const router = useRouter();
