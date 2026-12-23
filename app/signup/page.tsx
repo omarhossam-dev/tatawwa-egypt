@@ -18,9 +18,22 @@ export default function SignupPage() {
     const fd = new FormData(e.currentTarget);
     const email = String(fd.get("email"));
 
+    const fileInput = e.currentTarget.elements.namedItem("profileImg") as HTMLInputElement | null;
+    const profileFile = fileInput?.files?.[0];
+
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!profileFile) {
+      setError("يرجى اختيار صورة للملف الشخصي.");
+      setLoading(false);
+      return;
+    }
+
+    // TODO: Upload `profileFile` to your free image host and pass its URL in `image` below
+
     const { error: signUpError } = await authClient.signUp.email({
       name: String(fd.get("name")),
-      email,
+      email: cleanEmail,
       password: String(fd.get("password")),
       age: Number(fd.get("age")),
       fbLink: String(fd.get("fbLink") || ""),
@@ -39,11 +52,11 @@ export default function SignupPage() {
     }
 
     await authClient.emailOtp.sendVerificationOtp({
-      email,
+      email: cleanEmail,
       type: "email-verification",
     });
 
-    router.push(`/email-verify?email=${encodeURIComponent(email)}`);
+    router.push(`/email-verify?email=${encodeURIComponent(cleanEmail)}`);
   }
 
   const inputClass =
@@ -89,7 +102,14 @@ export default function SignupPage() {
 
           <div>
             <label className="mb-1 block text-sm font-medium">صورة الملف الشخصي*</label>
-            <input type="file" name="profileImg" required aria-required="true" />
+            <input
+              type="file"
+              name="profileImg"
+              accept="image/*"
+              required
+              aria-required="true"
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+            />
           </div>
 
           <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
@@ -117,7 +137,7 @@ export default function SignupPage() {
             {loading ? "جاري الإرسال..." : "طلب انشاء حساب"}
           </button>
 
-          <Link href="/signup" className="text-center block my-1 underline">لديك حساب بالفعل؟</Link>
+          <Link href="/login" className="text-center block my-1 underline">لديك حساب بالفعل؟</Link>
         </form>
       </div>
     </main>

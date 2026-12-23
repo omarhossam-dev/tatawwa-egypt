@@ -4,6 +4,7 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import "./globals.css";
 
+
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
   weight: ["400", "600", "700", "800", "900"],
