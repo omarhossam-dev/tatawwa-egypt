@@ -101,10 +101,10 @@ export default function Navbar() {
             </button>
 
             <Link
-              href="/login"
-              className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              href="/profile"
             >
-              تسجيل الدخول
+              <svg xmlns="http://www.w3.org/2000/svg" fill={isDark ? 'white' : 'black'} width="22" height="22" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path></svg>
             </Link>
           </div>
 
@@ -213,10 +213,10 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
-                  className="mt-1 flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-bold text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                  className="mt-1 text-center flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-bold text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
                 >
                   <GitHubIcon className="h-4 w-4" />
-                  <span>المشروع على GitHub</span>
+                  <span className="text-center">المشروع على GitHub</span>
                 </a>
 
                 <button
@@ -224,10 +224,17 @@ export default function Navbar() {
                   onClick={toggleTheme}
                   aria-label="تبديل الوضع الليلي"
                   title={isDark ? "الوضع النهاري" : "الوضع الليلي"}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  className="flex h-10 w-full items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                 >
                   {isDark ? "☀️" : "🌙"}
                 </button>
+
+                <Link
+                  className="flex h-10 w-full items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  href="/profile"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" fill={isDark ? 'white' : 'black'} width="22" height="22" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path></svg>
+                </Link>
               </nav>
             </div>
 
