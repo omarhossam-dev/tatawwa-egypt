@@ -106,7 +106,7 @@ export default function SignupPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-sm font-medium">الاسم الكامل *</label>
+              <label className="mb-1 block text-sm font-medium">اسمك ثنائي او اسم المنظمة*</label>
               <input name="name" required className={inputClass} />
             </div>
             <div>
