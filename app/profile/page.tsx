@@ -1,9 +1,13 @@
 import { Suspense } from "react";
 import { requireUser } from "@/app/lib/session";
 import { OrganizerProfileView } from "@/app/components/OrganizerProfileView";
+import { redirect } from "next/navigation";
 
 async function CurrentUserProfile() {
   const currentUser = await requireUser();
+
+  if (!currentUser) redirect("/login");
+
   return <OrganizerProfileView userId={currentUser.id} isOwnProfile />;
 }
 
