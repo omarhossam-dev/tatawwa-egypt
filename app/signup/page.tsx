@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/app/lib/auth-client";
 import { Link } from "next-view-transitions";
+import imageCompression from "browser-image-compression";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -29,7 +30,30 @@ export default function SignupPage() {
       return;
     }
 
-    // TODO: Upload `profileFile` to your free image host and pass its URL in `image` below
+    // 1. Compress the image in the browser BEFORE uploading (so it loads faster + saves ImageKit Quota)
+    const compressedFile = await imageCompression(profileFile, {
+      maxSizeMB: 0.3,          // Max ~300KB
+      maxWidthOrHeight: 800,   // Good crisp size for profile avatars
+      useWebWorker: true,
+    });
+
+    // 2. Upload compressed image to our API route
+    const uploadFd = new FormData();
+    uploadFd.append("file", compressedFile);
+    uploadFd.append("folder", "tatawwa/profiles");
+
+    const uploadRes = await fetch("/api/upload", {
+      method: "POST",
+      body: uploadFd,
+    })
+
+    if (!uploadRes.ok) {
+      setError("فشل رفع صورة الملف الشخصي.");
+      setLoading(false);
+      return;
+    }
+
+    const { url: profileImageUrl } = (await uploadRes.json()) as { url: string };
 
     const { error: signUpError } = await authClient.signUp.email({
       name: String(fd.get("name")),
@@ -43,6 +67,7 @@ export default function SignupPage() {
       website: String(fd.get("website") || ""),
       whatsappNumber: String(fd.get("whatsappNumber") || ""),
       telegramNumber: String(fd.get("telegramNumber") || ""),
+      image: profileImageUrl
     });
 
     if (signUpError) {
@@ -81,7 +106,7 @@ export default function SignupPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-sm font-medium">الاسم الكامل *</label>
+              <label className="mb-1 block text-sm font-medium">اسمك ثنائي او اسم المنظمة*</label>
               <input name="name" required className={inputClass} />
             </div>
             <div>

@@ -18,8 +18,8 @@
 - `/events` all events
 - `/events/new` new event
 - `/events/$id` event page
-- `/organizers` organizer profiles
-- `/organizers/$id` organizer profile id
+- `/profile` organizer profiles
+- `/profile/$id` organizer profile id
 - `/login` 
   - email
   - password
@@ -45,3 +45,40 @@ then click on "طلب انشاء حساب" then redirects to `/email-verify` pag
 - `/` dashboard page for admin... auto redirects 
 - `/admin/requests/${id}` requests sent by new registered organizers to activate their account
 - `/admin/organizers` table shows all organizers with all thier data
+
+## how it works
+
+1. user opens his profile page
+2. clicks "new event" redirects to `/events/new`
+3. title, description, date, time, images Before (max: 3), volunteer type (e.g. planting, cleaning etc..), essentials (people bring with them), address, maxNum (*auto set to null*)
+4. when event is done... user opens this event and fill in:
+  - number of attendance
+  - images after
+  - additional notes *optional*
+
+### notes
+
+- each event should have updatedAt as we will connect **Telegram Bot** on each update so visitors can follow events on Telegram for free 😊 
+- **auto compress images sizes on production so we don't exceed the limit on ImageKit!**
+- **we will use these numbers/images as proff later in /stats page!**
+
+## Scenario
+
+I'm a visitor who wants to volunteer.
+
+1. open `/events` page
+2. search for an event that matches me
+3. click on the event to see all details
+4. can follow the event with Telegram bot so he stays updated with event updates
+5. when event is done, the organizer has to fill the details as above
+
+### event card
+
+1. organizer name
+2. his image in circle
+3. 1 image as cover before volunteering
+4. details section
+  - title
+  - short desc
+  - date
+  - "view event" link

@@ -99,25 +99,29 @@ export const events = sqliteTable("events", {
   description: text("description").notNull(),
   type: text("type", { enum: EVENT_TYPES }).notNull(),
   customType: text("custom_type"), // Used when type === "other"
-  essentials: text("essentials", { mode: "json" })
-    .$type<string[]>()
-    .notNull()
-    .$defaultFn(() => []),
+  essentials: text("essentials"),
   governorate: text("governorate", { enum: GOVERNORATES }).notNull(),
-  address: text("address").notNull(),
+  location: text("location").notNull(),
   date: text("date").notNull(),
   time: text("time").notNull(),
-  maxNum: integer("max_num"),
+  maxNum: integer("max_num"), // optional max volunteers (auto null)
   createdAt: text("created_at")
-    .notNull()
-    .$defaultFn(() => new Date().toISOString()),
+    .$defaultFn(() => new Date().toISOString())  
+    .notNull(),
   updatedAt: text("updated_at")
     .notNull()
-    .$defaultFn(() => new Date().toISOString()),
-  images: text("images", { mode: "json" })
-    .$type<string[]>()
-    .notNull()
-    .$defaultFn(() => [])
+    .$defaultFn(() => new Date().toISOString())
+    .$onUpdate(() => new Date().toISOString()),
+  
+  // After event
+  isDone: integer("is_done", { mode: "boolean" }).default(false).notNull(),
+  attendanceCount: integer("attendance_count"),
+  afterNotes: text("after_count"),
+
+  // IMAGES
+  // JSON array strings of ImageKit URLs (e.g. '["https://..."]')
+  beforeImages: text("before_images").default("[]").notNull(),
+  afterImages: text("after_images").default("[]").notNull(),
 })
 
 export type Organizer = typeof user.$inferSelect;

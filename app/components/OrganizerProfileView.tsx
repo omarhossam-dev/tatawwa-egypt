@@ -189,7 +189,7 @@ export async function OrganizerProfileView({
           <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:justify-start">
             <ShareProfileButton profileId={profileUser.id} />
 
-            {profileUser.isActivated && (
+            {(isOwnProfile && profileUser.isActivated) && (
               <Link
                 href="/events/new"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
