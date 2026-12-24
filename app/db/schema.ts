@@ -99,10 +99,7 @@ export const events = sqliteTable("events", {
   description: text("description").notNull(),
   type: text("type", { enum: EVENT_TYPES }).notNull(),
   customType: text("custom_type"), // Used when type === "other"
-  essentials: text("essentials", { mode: "json" })
-    .$type<string[]>()
-    .notNull()
-    .$defaultFn(() => []),
+  essentials: text("essentials"),
   governorate: text("governorate", { enum: GOVERNORATES }).notNull(),
   location: text("location").notNull(),
   date: text("date").notNull(),
@@ -118,7 +115,7 @@ export const events = sqliteTable("events", {
   
   // After event
   isDone: integer("is_done", { mode: "boolean" }).default(false).notNull(),
-  attendanceCount: integer("attendance_count").notNull(),
+  attendanceCount: integer("attendance_count"),
   afterNotes: text("after_count"),
 
   // IMAGES
