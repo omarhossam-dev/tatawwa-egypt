@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     const folder = String(formData.get("folder") || "tatawwa/profiles");
     
     if (!file) {
-      return NextResponse.json({ error: "لم يتم اختيار صورة" }, { status: 400 });
+      return NextResponse.json({ error: "لم يتم اختيار صورة" }, { status: 400 }); // why 400? Bad Request
     }
 
     // Convert File to Buffer so ImageKit can upload it
@@ -24,6 +24,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ url: uploaded.url });
   } catch (err) {
     console.error("ImageKit upload error:", err)
-    return NextResponse.json({ error: "فشل رفع الصورة" }, {status: 500})
+    return NextResponse.json({ error: "فشل رفع الصورة" }, {status: 500}) // why 500? Internal Server Error
   }
 }

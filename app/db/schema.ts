@@ -104,20 +104,27 @@ export const events = sqliteTable("events", {
     .notNull()
     .$defaultFn(() => []),
   governorate: text("governorate", { enum: GOVERNORATES }).notNull(),
-  address: text("address").notNull(),
+  location: text("location").notNull(),
   date: text("date").notNull(),
   time: text("time").notNull(),
-  maxNum: integer("max_num"),
+  maxNum: integer("max_num"), // optional max volunteers (auto null)
   createdAt: text("created_at")
-    .notNull()
-    .$defaultFn(() => new Date().toISOString()),
+    .$defaultFn(() => new Date().toISOString())  
+    .notNull(),
   updatedAt: text("updated_at")
     .notNull()
-    .$defaultFn(() => new Date().toISOString()),
-  images: text("images", { mode: "json" })
-    .$type<string[]>()
-    .notNull()
-    .$defaultFn(() => [])
+    .$defaultFn(() => new Date().toISOString())
+    .$onUpdate(() => new Date().toISOString()),
+  
+  // After event
+  isDone: integer("is_done", { mode: "boolean" }).default(false).notNull(),
+  attendanceCount: integer("attendance_count").notNull(),
+  afterNotes: text("after_count"),
+
+  // IMAGES
+  // JSON array strings of ImageKit URLs (e.g. '["https://..."]')
+  beforeImages: text("before_images").default("[]").notNull(),
+  afterImages: text("after_images").default("[]").notNull(),
 })
 
 export type Organizer = typeof user.$inferSelect;
