@@ -124,6 +124,16 @@ export const events = sqliteTable("events", {
   afterImages: text("after_images").default("[]").notNull(),
 })
 
+export const telegramSubscriptions = sqliteTable("telegram_subscriptions", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  chatId: text("chat_id").notNull(), // Visitor's Telegram chat ID
+  targetType: text("target_type").notNull(), // "organizer" | "event"
+  targetId: text("target_id").notNull(), // organizerId or eventId
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .$defaultFn(() => new Date())
+    .notNull(),
+})
+
 export type Organizer = typeof user.$inferSelect;
 export type NewOrganizer = typeof user.$inferInsert;
 

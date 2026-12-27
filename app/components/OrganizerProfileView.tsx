@@ -6,6 +6,7 @@ import { events, user } from "@/app/db/schema";
 import { EVENT_TYPE_META } from "@/app/constants/event-types";
 import { GOVERNORATE_META } from "@/app/constants/governorates";
 import ShareProfileButton from "./ShareProfileButton";
+import EventCard from "./EventCard";
 
 export async function OrganizerProfileView({
   userId,
@@ -217,7 +218,7 @@ export async function OrganizerProfileView({
           <h2 className="text-lg font-extrabold text-zinc-900 sm:text-xl dark:text-white">
             الفعاليات التطوعية المضافة
           </h2>
-          <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 text-center">
             {organizerEvents.length} فعالية
           </span>
         </div>
@@ -236,58 +237,10 @@ export async function OrganizerProfileView({
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {organizerEvents.map((ev) => {
-              const typeMeta = EVENT_TYPE_META[ev.type];
-              const govMeta = GOVERNORATE_META[ev.governorate];
-              return (
-                <Link
-                  key={ev.id}
-                  href={`/events/${ev.id}`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-600"
-                >
-                  {/* Colored top strip */}
-                  <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 to-teal-500 dark:from-emerald-600 dark:to-teal-700" />
-
-                  <div className="flex flex-1 flex-col p-5">
-                    {/* Type + governorate badges */}
-                    <div className="mb-3 flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                        <span>{typeMeta.emoji}</span>
-                        <span>
-                          {ev.type === "other" && ev.customType
-                            ? ev.customType
-                            : typeMeta.labelAr}
-                        </span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                        📍 {govMeta.labelAr}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="line-clamp-2 font-bold text-zinc-900 transition-colors group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
-                      {ev.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      {ev.description}
-                    </p>
-
-                    {/* Footer: date + CTA */}
-                    <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">
-                      <span className="inline-flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
-                        📅 {ev.date}
-                      </span>
-                      <span className="text-xs font-bold text-emerald-600 opacity-0 transition-opacity group-hover:opacity-100 dark:text-emerald-400">
-                        عرض التفاصيل ←
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+            {organizerEvents.map((ev) => (
+              <EventCard key={ev.id} event={ev} />
+            ))}
+          </div>       
         )}
       </section>
     </div>
