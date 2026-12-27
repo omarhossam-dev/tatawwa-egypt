@@ -1,10 +1,11 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/app/db";
 import { events, user } from "@/app/db/schema";
 import { EVENT_TYPE_META } from "@/app/constants/event-types";
 import { GOVERNORATE_META } from "@/app/constants/governorates";
+import EventCard from "./components/EventCard";
 
 async function LatestEventsGrid() {
   const latestEvents = await db
@@ -41,42 +42,12 @@ async function LatestEventsGrid() {
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {latestEvents.map(({ event, organizerName }, index) => {
+      {latestEvents.map(({ event }, index) => {
         const typeMeta = EVENT_TYPE_META[event.type];
         const govMeta = GOVERNORATE_META[event.governorate];
 
         return (
-          <Link
-            key={event.id}
-            href={`/events/${event.id}`}
-            className="group relative flex min-h-[245px] flex-col justify-between overflow-hidden rounded-[1.6rem] border border-zinc-200/80 bg-white p-5 shadow-[0_8px_30px_-20px_rgba(15,23,42,0.25)] transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_18px_45px_-24px_rgba(5,150,105,0.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/25 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800"
-            style={{ animationDelay: `${index * 80}ms` }}
-          >
-            <div className="absolute -left-10 -top-10 h-28 w-28 rounded-full bg-emerald-50 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100 dark:bg-emerald-900/30" />
-            <div className="relative">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
-                  <span>{typeMeta.emoji}</span>
-                  {event.type === "other" && event.customType
-                    ? event.customType
-                    : typeMeta.labelAr}
-                </span>
-                <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  📍 {govMeta.labelAr}
-                </span>
-              </div>
-              <h3 className="text-lg font-extrabold leading-8 text-zinc-900 transition-colors group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400">
-                {event.title}
-              </h3>
-              <p className="mt-2 line-clamp-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
-                {event.description}
-              </p>
-            </div>
-            <div className="relative mt-6 flex items-center justify-between gap-3 border-t border-zinc-100 pt-4 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-              <span className="min-w-0 truncate font-semibold">بواسطة {organizerName} <span aria-hidden="true">✓</span></span>
-              <span className="shrink-0">📅 {event.date}</span>
-            </div>
-          </Link>
+          <EventCard key={index} event={event} />
         );
       })}
     </div>
