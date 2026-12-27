@@ -4,9 +4,6 @@ import { desc, eq, sql } from "drizzle-orm";
 import { db } from "@/app/db";
 import { events, user } from "@/app/db/schema";
 
-const BOT_USERNAME =
-  process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "TatawwaEgyptBot";
-
 // Helper to format the join date cleanly in Arabic
 function formatJoinDate(date: Date | number | string | null) {
   if (!date) return "—";
@@ -59,9 +56,7 @@ async function OrganizersGrid() {
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {organizers.map((org) => {
         // Deep link passes `org_<id>` to your Telegram bot on /start
-        const telegramFollowUrl = `https://t.me/${BOT_USERNAME}?start=org_${encodeURIComponent(
-          org.id
-        )}`;
+        const telegramFollowUrl = "#";
 
         return (
           <div

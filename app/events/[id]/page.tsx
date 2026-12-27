@@ -9,9 +9,6 @@ import { EVENT_TYPE_META } from "@/app/constants/event-types";
 import { GOVERNORATE_META } from "@/app/constants/governorates";
 import OwnerEventControls from "./OwnerEventControls";
 
-const BOT_USERNAME =
-  process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "TatawwaEgyptBot";
-
 function parseImages(json: string | null): string[] {
   if (!json) return [];
   try {
@@ -68,9 +65,7 @@ async function EventDetailBody({
   const govMeta = GOVERNORATE_META[event.governorate];
   const beforeImgs = parseImages(event.beforeImages);
   const afterImgs = parseImages(event.afterImages);
-  const telegramEventUrl = `https://t.me/${BOT_USERNAME}?start=evt_${encodeURIComponent(
-    event.id
-  )}`;
+  const telegramEventUrl = "#";
 
   const to12Hour = (time: string) => {
     const [hour, minute] = time.split(":").map(Number);
