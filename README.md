@@ -53,6 +53,11 @@ Many people in Egypt want to volunteer and give back to their communities, yet t
 3. **Publish Events:** Once approved by an admin, post volunteer events with photos, locations, and required essentials.
 4. **Celebrate Impact:** Share your community achievements and inspire more youth across Egypt to get involved. 🎉
 
+### 🤖 Telegram Bot
+Follow events/organizers and stay updated.
+
+**Coming in version 2.0 🚀**
+
 ---
 
 ## 🛠 Stack
@@ -64,6 +69,7 @@ Many people in Egypt want to volunteer and give back to their communities, yet t
 - **Image Uploads:** [ImageKit](https://imagekit.io/)
 - **Testing:** [Vitest](https://vitest.dev/) + React Testing Library
 - **Package Manager:** [pnpm](https://pnpm.io/)
+- **Charts:** [Recharts](https://recharts.github.io/)
 - **Deployment:** [Vercel](https://www.vercel.com/)
 
 ---
