@@ -4,6 +4,7 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
+import { Suspense } from "react";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -26,7 +27,9 @@ export default function RootLayout({
         <body
           className={`${cairo.className} min-h-screen bg-zinc-50 text-zinc-900 antialiased transition-colors dark:bg-zinc-950 dark:text-zinc-100`}
         >
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
           {children}
           <Footer />
         </body>

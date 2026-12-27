@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/app/db";
 import { events, user } from "@/app/db/schema";
-import { EVENT_TYPE_META } from "@/app/constants/event-types";
-import { GOVERNORATE_META } from "@/app/constants/governorates";
 import ShareProfileButton from "./ShareProfileButton";
 import EventCard from "./EventCard";
 

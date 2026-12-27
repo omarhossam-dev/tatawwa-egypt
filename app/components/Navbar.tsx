@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { Link } from "next-view-transitions";
 import { usePathname } from "next/navigation";
 
@@ -13,10 +13,59 @@ const NAV_LINKS = [
 
 const GITHUB_REPO_URL = "https://github.com/omarhossam-dev/tatawwa-egypt";
 
-export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+function DesktopNavLinks() {
   const pathname = usePathname();
 
+  return (
+    <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
+      {NAV_LINKS.map((link) => {
+        const isActive = pathname === link.href;
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={`transition ${
+              isActive
+                ? "text-emerald-600 dark:text-emerald-400"
+                : "text-zinc-600 hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400"
+            }`}
+          >
+            {link.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function MobileNavLinks({ onNavigate }: { onNavigate: () => void }) {
+  const pathname = usePathname();
+
+  return (
+    <>
+      {NAV_LINKS.map((link) => {
+        const isActive = pathname === link.href;
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={onNavigate}
+            className={`rounded-xl px-3.5 py-2.5 text-sm font-bold transition ${
+              isActive
+                ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+            }`}
+          >
+            {link.label}
+          </Link>
+        );
+      })}
+    </>
+  );
+}
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -59,26 +108,25 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
-            {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`transition ${
-                    isActive
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-zinc-600 hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+          <Suspense
+            fallback={
+              <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
+                {NAV_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            }
+          >
+            <DesktopNavLinks />
+          </Suspense>
 
-          {/* Desktop Actions: GitHub + Single Login Button */}
+          {/* Desktop Actions: GitHub + Theme + Profile */}
           <div className="hidden items-center gap-3 md:flex">
             <a
               href={GITHUB_REPO_URL}
@@ -105,7 +153,15 @@ export default function Navbar() {
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
               href="/profile"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" fill={isDark ? 'white' : 'black'} width="22" height="22" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path></svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill={isDark ? "white" : "black"}
+                width="22"
+                height="22"
+                viewBox="0 0 256 256"
+              >
+                <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path>
+              </svg>
             </Link>
           </div>
 
@@ -191,30 +247,31 @@ export default function Navbar() {
 
               {/* Drawer Navigation Links */}
               <nav className="mt-5 flex flex-col gap-1.5">
-                {NAV_LINKS.map((link) => {
-                  const isActive = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMenuOpen(false)}
-                      className={`rounded-xl px-3.5 py-2.5 text-sm font-bold transition ${
-                        isActive
-                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
-                          : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                })}
+                <Suspense
+                  fallback={
+                    <>
+                      {NAV_LINKS.map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="rounded-xl px-3.5 py-2.5 text-sm font-bold text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                        >
+                          {link.label}
+                        </Link>
+                      ))}
+                    </>
+                  }
+                >
+                  <MobileNavLinks onNavigate={() => setMenuOpen(false)} />
+                </Suspense>
 
                 <a
                   href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
-                  className="mt-1 text-center flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-bold text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                  className="mt-1 flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-center text-sm font-bold text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
                 >
                   <GitHubIcon className="h-4 w-4" />
                   <span className="text-center">المشروع على GitHub</span>
@@ -234,9 +291,16 @@ export default function Navbar() {
                   className="flex h-10 w-full items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                   href="/profile"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill={isDark ? 'white' : 'black'} width="22" height="22" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path></svg>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill={isDark ? "white" : "black"}
+                    width="22"
+                    height="22"
+                    viewBox="0 0 256 256"
+                  >
+                    <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path>
+                  </svg>
                 </Link>
-
               </nav>
             </div>
 

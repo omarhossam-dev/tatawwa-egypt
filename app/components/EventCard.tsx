@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { EVENT_TYPE_META } from "@/app/constants/event-types";
 import { GOVERNORATE_META } from "@/app/constants/governorates";
 

@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { OrganizerProfileView } from "@/app/components/OrganizerProfileView";
 
+export const instant = false
+
 async function PublicOrganizerProfile({
   paramsPromise,
 }: {

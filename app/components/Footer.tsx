@@ -47,7 +47,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-zinc-100 px-4 py-4 text-center text-xs text-zinc-500 dark:border-zinc-900 dark:text-zinc-500">
-          © {new Date().getFullYear()} تطوّع مصر. صُنع بحب لخدمة المجتمع المصري 🇪🇬
+          <p>© 2026-2027 تطوّع مصر — جميع الحقوق محفوظة</p>
         </div>
       </footer>
   )

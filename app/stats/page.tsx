@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/app/db";
 import { events, user } from "@/app/db/schema";
