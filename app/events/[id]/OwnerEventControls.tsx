@@ -113,37 +113,27 @@ export default function OwnerEventControls({ event }: { event: EventEditable }) 
 
   return (
     <section className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 dark:border-emerald-900/60 dark:bg-emerald-950/20">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-sm font-extrabold text-emerald-900 dark:text-emerald-200">
-            إدارة الفعالية (خاص بالمنظّم)
-          </h2>
-          <p className="text-xs text-emerald-700/80 dark:text-emerald-300/80">
-            أي تحديث هنا سيصل تلقائياً للمتابعين على بوت تيليجرام.
-          </p>
+      {!event.isDone && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-extrabold text-emerald-900 dark:text-emerald-200">
+              إدارة الفعالية (خاص بالمنظّم)
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            
+              <button
+                type="button"
+                onClick={() => setMode(mode === "complete" ? "none" : "complete")}
+                className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+              >
+                {mode === "complete" ? "إلغاء" : "توثيق إتمام الفعالية ✅"}
+              </button>
+            
+          </div>
         </div>
-
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setMode(mode === "edit" ? "none" : "edit")}
-            className="rounded-xl border border-zinc-300 bg-white px-4 py-2 text-xs font-bold text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-          >
-            {mode === "edit" ? "إلغاء التعديل" : "تعديل التفاصيل ✏️"}
-          </button>
-
-          {!event.isDone && (
-            <button
-              type="button"
-              onClick={() => setMode(mode === "complete" ? "none" : "complete")}
-              className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
-            >
-              {mode === "complete" ? "إلغاء" : "توثيق إتمام الفعالية ✅"}
-            </button>
-          )}
-        </div>
-      </div>
-
+      )}
       {error && (
         <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-600 dark:bg-red-950/50 dark:text-red-400">
           {error}
