@@ -75,10 +75,9 @@ async function AdminQueue() {
         </div>
       ) : (
         rows.map((req) => (
-          <Link
+          <div
             key={req.id}
             className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:flex-row sm:items-center"
-            href={`/profile/${req.organizerId}`}
           >
             <div className="flex items-start gap-3.5">
               <img
@@ -103,11 +102,14 @@ async function AdminQueue() {
                   {req.organizerEmail} • verified: {String(req.emailVerified)}
                 </p>
 
-                {(req.whatsapp || req.telegram || req.website) && (
-                  <p className="text-zinc-500 dark:text-zinc-400" dir="ltr">
-                    {[req.whatsapp, req.telegram, req.website].filter(Boolean).join(" | ")}
-                  </p>
-                )}
+                
+                <Link 
+                  href={`/profile/${req.organizerId}`} 
+                  className="text-blue-700 dark:text-blue-200" dir="ltr"
+                >
+                  الملف الشخصي
+                </Link>
+                
 
                 {req.adminNote && (
                   <p className="rounded-lg bg-zinc-50 px-2.5 py-1.5 font-semibold text-zinc-700 dark:bg-zinc-950 dark:text-zinc-300">
@@ -137,7 +139,7 @@ async function AdminQueue() {
                 رفض / إيقاف
               </button>
             </form>
-          </Link>
+          </div>
         ))
       )}
     </div>
