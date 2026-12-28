@@ -43,7 +43,7 @@ export async function OrganizerProfileView({
   const userWebsite = profileUser.website?.startsWith('https//') ? profileUser.website : `https://${profileUser.website}`
 
   function isFullLink(url: string): boolean {
-    return url?.startsWith('https//') || url?.startsWith('http//')
+    return url?.startsWith('https://')
   }
 
   const socialLinks = [
