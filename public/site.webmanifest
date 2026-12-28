@@ -1,0 +1,23 @@
+{
+  "name": "تطوّع مصر | Tatawwa Egypt",
+  "short_name": "تطوّع مصر",
+  "description": "منصة تطوعية تربط المتطوعين بالمنظمين المعتمدين في مصر",
+  "start_url": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#059669",
+  "background_color": "#09090b"
+}

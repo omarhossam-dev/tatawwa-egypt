@@ -7,7 +7,12 @@ module.exports = {
     './components/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ["var(--font-cairo)", "system-ui", "sans-serif"],
+        heading: ["var(--font-alexandria)", "var(--font-cairo)", "sans-serif"],
+      },
+    },
   },
   plugins: [],
 }
