@@ -99,24 +99,14 @@ async function OrganizersGrid() {
             </Link>
 
             {/* Actions Row */}
-            <div className="mt-4 grid grid-cols-1 sm:flex items-center gap-2 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+            
               <Link
                 href={`/profile/${org.id}`}
-                className="flex-1 rounded-xl border border-zinc-300 px-3 py-2 text-center text-xs font-bold text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                className="flex-1 mt-3 rounded-xl border border-zinc-300 px-3 py-2 text-center text-xs font-bold text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
               >
                 عرض الملف الشخصي
               </Link>
-
-              <a
-                href={telegramFollowUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex justify-center gap-2 items-center rounded-xl bg-sky-500 px-3 py-2 text-center text-xs font-bold text-white transition hover:bg-sky-600"
-              >
-                متابعة (تيليجرام)
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256"><path d="M228.88,26.19a9,9,0,0,0-9.16-1.57L17.06,103.93a14.22,14.22,0,0,0,2.43,27.21L72,141.45V200a15.92,15.92,0,0,0,10,14.83,15.91,15.91,0,0,0,17.51-3.73l25.32-26.26L165,220a15.88,15.88,0,0,0,10.51,4,16.3,16.3,0,0,0,5-.79,15.85,15.85,0,0,0,10.67-11.63L231.77,35A9,9,0,0,0,228.88,26.19Zm-61.14,36L78.15,126.35l-49.6-9.73ZM88,200V152.52l24.79,21.74Zm87.53,8L92.85,135.5l119-85.29Z"></path></svg>
-              </a>
-            </div>
+            
           </div>
         );
       })}
