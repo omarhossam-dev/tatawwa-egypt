@@ -42,6 +42,10 @@ export async function OrganizerProfileView({
 
   const userWebsite = profileUser.website?.startsWith('https//') ? profileUser.website : `https://${profileUser.website}`
 
+  function isFullLink(url: string): boolean {
+    return url?.startsWith('https//') || url?.startsWith('http//')
+  }
+
   const socialLinks = [
     {
       key: "website",
@@ -57,7 +61,7 @@ export async function OrganizerProfileView({
     },
     {
       key: "fb",
-      href: profileUser.fbLink,
+      href: isFullLink(String(profileUser.fbLink)) ? profileUser.fbLink : `https://${profileUser.fbLink}`,
       label: "فيسبوك",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
@@ -69,7 +73,7 @@ export async function OrganizerProfileView({
     },
     {
       key: "insta",
-      href: profileUser.instaLink,
+      href: isFullLink(String(profileUser.instaLink)) ? profileUser.instaLink : `https://${profileUser.instaLink}`,
       label: "إنستغرام",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
@@ -81,7 +85,7 @@ export async function OrganizerProfileView({
     },
     {
       key: "tiktok",
-      href: profileUser.tiktokLink,
+      href: isFullLink(String(profileUser.tiktokLink)) ? profileUser.tiktokLink : `https://${profileUser.tiktokLink}`,
       label: "تيك توك",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
@@ -93,7 +97,7 @@ export async function OrganizerProfileView({
     },
     {
       key: "yt",
-      href: profileUser.ytLink,
+      href: isFullLink(String(profileUser.ytLink)) ? profileUser.ytLink : `https://${profileUser.ytLink}`,
       label: "يوتيوب",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
@@ -168,23 +172,23 @@ export async function OrganizerProfileView({
           {hasAnyLink && (
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               {socialLinks.map((link) => (
-                <a
-                  key={link.key}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  dir={link.dir}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${link.className}`}
-                >
-                  {link.icon}
-                  <span>{link.label}</span>
-                </a>
+                link.href !== "https://" && 
+                  <a
+                    key={link.key}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    dir={link.dir}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${link.className}`}
+                  >
+                    {link.icon}
+                    <span>{link.label}</span>
+                  </a>
               ))}
             </div>
           )}
 
           {/* Actions */}
-
           <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:justify-start">
             <ShareProfileButton profileId={profileUser.id} />
 

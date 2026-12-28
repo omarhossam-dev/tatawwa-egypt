@@ -5,6 +5,7 @@ import { desc, eq } from "drizzle-orm";
 import { db } from "@/app/db";
 import { activationRequests, user } from "@/app/db/schema";
 import { requireUser } from "@/app/lib/session";
+import { Link } from "next-view-transitions";
 
 async function requireAdmin() {
   const current = await requireUser();
@@ -74,9 +75,10 @@ async function AdminQueue() {
         </div>
       ) : (
         rows.map((req) => (
-          <div
+          <Link
             key={req.id}
             className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:flex-row sm:items-center"
+            href={`/profile/${req.organizerId}`}
           >
             <div className="flex items-start gap-3.5">
               <img
@@ -124,7 +126,7 @@ async function AdminQueue() {
                 value="approve"
                 className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
               >
-                تفعيل ✅
+                تفعيل
               </button>
               <button
                 type="submit"
@@ -132,10 +134,10 @@ async function AdminQueue() {
                 value="reject"
                 className="rounded-xl border border-red-300 bg-red-50 px-4 py-2 text-xs font-bold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
               >
-                رفض / إيقاف ❌
+                رفض / إيقاف
               </button>
             </form>
-          </div>
+          </Link>
         ))
       )}
     </div>
